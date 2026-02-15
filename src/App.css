@@ -1,0 +1,736 @@
+/* ========================================
+   App.css — Layout & Component Styles
+   ======================================== */
+
+/* — App Container — */
+.app {
+    position: relative;
+    min-height: 100vh;
+}
+
+/* — Floating Hearts — */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart-particle {
+    position: absolute;
+    bottom: -30px;
+    color: var(--rose-gold);
+    animation: float-heart linear infinite;
+}
+
+/* — Nav Dots — */
+.nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 100;
+}
+
+.nav-dot {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--glass-border);
+    background: transparent;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-dot:hover {
+    border-color: var(--rose-gold);
+    transform: scale(1.3);
+}
+
+.nav-dot-inner {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--rose-gold-light);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.4;
+    transition: var(--transition-smooth);
+}
+
+.nav-dot:hover .nav-dot-inner {
+    opacity: 1;
+    width: 6px;
+    height: 6px;
+}
+
+/* ========== HERO SECTION ========== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(183, 110, 121, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-badge {
+    font-family: var(--font-script);
+    font-size: 1.2rem;
+    color: var(--rose-gold-light);
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.hero-title .word {
+    display: inline-block;
+    margin: 0 8px;
+    background: linear-gradient(135deg, var(--accent-blush) 0%, var(--rose-gold) 50%, var(--accent-pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-name {
+    font-family: var(--font-script);
+    font-size: clamp(2.2rem, 7vw, 4.5rem);
+    color: var(--rose-gold);
+    margin: 16px 0 32px;
+    text-shadow: 0 0 40px rgba(183, 110, 121, 0.4);
+}
+
+.hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.hero-heart {
+    font-size: 3rem;
+    animation: heartbeat 2s ease-in-out infinite;
+    margin-top: 20px;
+    filter: drop-shadow(0 0 20px rgba(183, 110, 121, 0.6));
+}
+
+.hero-scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--rose-gold), transparent);
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ========== DAYS COUNTER ========== */
+
+.counter-section {
+    padding: 80px 24px;
+    text-align: center;
+}
+
+.counter-grid {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.counter-card {
+    padding: 32px 28px;
+    min-width: 140px;
+    text-align: center;
+}
+
+.counter-value {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-blush), var(--rose-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.counter-label {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.counter-message {
+    margin-top: 32px;
+    font-family: var(--font-script);
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--rose-gold-light);
+}
+
+/* ========== PHOTO GALLERY ========== */
+
+.gallery-section {
+    padding: var(--section-padding);
+}
+
+.gallery-grid {
+    columns: 3;
+    column-gap: 16px;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--container-padding);
+}
+
+.gallery-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px rgba(183, 110, 121, 0.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    transition: var(--transition-smooth);
+}
+
+.gallery-item:hover img {
+    filter: brightness(1.1);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px 16px 16px;
+    background: linear-gradient(to top, rgba(10, 4, 10, 0.85), transparent);
+    font-family: var(--font-script);
+    font-size: 1rem;
+    color: var(--accent-blush);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: var(--transition-smooth);
+}
+
+.gallery-item:hover .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Lightbox */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 4, 10, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;
+    padding: 40px;
+}
+
+.lightbox-content {
+    max-width: 90vw;
+    max-height: 85vh;
+    position: relative;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    object-fit: contain;
+}
+
+.lightbox-caption {
+    text-align: center;
+    margin-top: 16px;
+    font-family: var(--font-script);
+    font-size: 1.3rem;
+    color: var(--accent-pink);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+}
+
+.lightbox-close:hover {
+    background: var(--rose-gold);
+    transform: rotate(90deg);
+}
+
+/* ========== TIMELINE ========== */
+
+.timeline-section {
+    padding: var(--section-padding);
+}
+
+.timeline-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding: 0 24px;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--rose-gold), var(--deep-maroon), transparent);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    flex-direction: row;
+    padding-right: calc(50% + 40px);
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+    padding-left: calc(50% + 40px);
+    text-align: left;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-gold), var(--deep-maroon));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(183, 110, 121, 0.3);
+}
+
+.timeline-card {
+    padding: 24px;
+    flex: 1;
+}
+
+.timeline-year {
+    font-family: var(--font-script);
+    font-size: 1.1rem;
+    color: var(--rose-gold);
+    margin-bottom: 8px;
+}
+
+.timeline-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.timeline-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ========== LOVE CARDS ========== */
+
+.love-section {
+    padding: var(--section-padding);
+}
+
+.love-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--container-padding);
+}
+
+.flip-card {
+    perspective: 1000px;
+    height: 280px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+}
+
+.flip-card-front {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.flip-card-back {
+    background: linear-gradient(135deg, var(--deep-maroon), rgba(183, 110, 121, 0.2));
+    border: 1px solid var(--rose-gold);
+    transform: rotateY(180deg);
+}
+
+.flip-card-emoji {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.flip-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.flip-card-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+    font-style: italic;
+}
+
+.flip-card-message {
+    font-family: var(--font-script);
+    font-size: 1.15rem;
+    color: var(--accent-blush);
+    line-height: 1.6;
+}
+
+/* ========== VALENTINE GAME ========== */
+
+.game-section {
+    padding: var(--section-padding);
+    text-align: center;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    min-height: 400px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.game-question {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-blush), var(--rose-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 48px;
+}
+
+.game-buttons {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 200px;
+}
+
+.btn-yes {
+    padding: 18px 56px;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--rose-gold), #c9787e);
+    color: white;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: var(--font-sans);
+    box-shadow: 0 8px 32px rgba(183, 110, 121, 0.4);
+    transition: var(--transition-spring);
+    z-index: 2;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(183, 110, 121, 0.6);
+}
+
+.btn-no {
+    padding: 14px 40px;
+    font-size: 1rem;
+    background: var(--glass-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 60px;
+    cursor: pointer;
+    font-weight: 500;
+    font-family: var(--font-sans);
+    transition: var(--transition-fast);
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+.game-success {
+    text-align: center;
+}
+
+.game-success-emoji {
+    font-size: 5rem;
+    margin-bottom: 24px;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.game-success-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-blush), var(--rose-gold), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+}
+
+.game-success-message {
+    font-family: var(--font-script);
+    font-size: 1.4rem;
+    color: var(--rose-gold-light);
+}
+
+/* ========== FOOTER ========== */
+
+.footer {
+    text-align: center;
+    padding: 60px 24px 40px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.footer-heart {
+    font-size: 2rem;
+    animation: heartbeat 2s ease-in-out infinite;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.footer-text {
+    font-family: var(--font-script);
+    font-size: 1.2rem;
+    color: var(--rose-gold-light);
+    margin-bottom: 8px;
+}
+
+.footer-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+    .nav-dots {
+        right: 12px;
+        gap: 10px;
+    }
+
+    .nav-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .gallery-grid {
+        columns: 2;
+        column-gap: 10px;
+    }
+
+    .gallery-item {
+        margin-bottom: 10px;
+        border-radius: 12px;
+    }
+
+    .timeline-line {
+        left: 20px;
+    }
+
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        flex-direction: row;
+        padding-right: 0;
+        padding-left: 60px;
+        text-align: left;
+    }
+
+    .timeline-dot {
+        left: 20px;
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+
+    .counter-card {
+        min-width: 100px;
+        padding: 20px 16px;
+    }
+
+    .hero-title {
+        line-height: 1.2;
+    }
+
+    .hero-title .word {
+        margin: 0 4px;
+    }
+
+    .lightbox-overlay {
+        padding: 16px;
+    }
+
+    .lightbox-close {
+        top: -10px;
+        right: -5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid {
+        columns: 1;
+    }
+
+    .love-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-buttons {
+        flex-direction: column;
+    }
+
+    .counter-grid {
+        gap: 12px;
+    }
+}
